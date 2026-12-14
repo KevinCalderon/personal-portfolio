@@ -1,0 +1,116 @@
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#inicio" aria-label="Kevin Calderón, inicio"><span>KC<span class="accent">.</span></span></a>
+    <nav aria-label="Navegación principal">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#perfil">Perfil</a>
+      <a class="nav-contact" href="#contacto">Contacto <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="hero wrap" id="inicio" aria-labelledby="nombre">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span> Desarrollo de software e IA</p>
+      <h1 id="nombre">Kevin Calderón<br>Maceda<span class="accent">.</span></h1>
+      <p class="intro">Ingeniero de telecomunicación y doctor en Ingeniería Aplicada. Desarrollo software y plataformas de IA generativa, con experiencia en automatización educativa y análisis de datos.</p>
+      <div class="actions">
+        <a class="button primary" href="#proyectos">Ver proyectos <span aria-hidden="true">↓</span></a>
+        <a class="button secondary" href="#contacto">Contactar <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="grid-art"></div>
+      <div class="orbit outer"></div><div class="orbit middle"></div><div class="orbit inner"></div>
+      <div class="axis x"></div><div class="axis y"></div>
+      <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+      <div class="core"><span>&lt;/&gt;</span></div>
+      <span class="corner top-left">+</span><span class="corner top-right">+</span>
+      <span class="corner bottom-left">+</span><span class="corner bottom-right">+</span>
+    </div>
+    <p class="location"><span aria-hidden="true">◎</span> Donostia-San Sebastián, España</p>
+  </section>
+
+  <section class="section wrap" id="proyectos" aria-labelledby="project-title">
+    <p class="eyebrow"><span class="dot"></span> Experiencia</p>
+    <h2 id="project-title">Proyectos destacados</h2>
+    <div class="projects">
+      @for (project of projects; track project.title) {
+        <article class="card">
+          <div [class]="'project-art ' + project.visual">
+            <span class="project-type">{{ project.type }}</span>
+            <div class="project-symbol" aria-hidden="true">
+              @switch (project.visual) {
+                @case ('ai') { <span class="network">✦</span> }
+                @case ('code') { <span class="terminal">&gt;_</span> }
+                @case ('nfc') { <span class="signal">)))</span> }
+              }
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="period">{{ project.period }}</p>
+            <h3>{{ project.title }}</h3>
+            <p class="summary">{{ project.summary }}</p>
+            <ul class="tags" aria-label="Tecnologías">
+              @for (technology of project.technologies; track technology) {
+                <li>{{ technology }}</li>
+              }
+            </ul>
+            @if (project.links.length) {
+              <div class="card-links">
+                @for (link of project.links; track link.url) {
+                  <a [href]="link.url">{{ link.label }} <span aria-hidden="true">↗</span></a>
+                }
+              </div>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="section wrap profile" id="perfil" aria-labelledby="profile-title">
+    <div>
+      <p class="eyebrow"><span class="dot"></span> Formación</p>
+      <h2 id="profile-title">Perfil técnico</h2>
+      <p class="university">Tecnun · Universidad de Navarra</p>
+      <ul class="education">
+        @for (degree of education; track degree.title) {
+          <li><span>{{ degree.title }}</span><span class="period">{{ degree.period }}</span></li>
+        }
+      </ul>
+      <p class="languages">Español nativo · Inglés B2 · Alemán A1 · Portugués A1</p>
+      <p class="languages">Dirección de proyectos de fin de grado y máster, trabajo en equipos interdisciplinares y presentaciones en congresos internacionales.</p>
+    </div>
+    <div class="skills" aria-label="Habilidades técnicas">
+      @for (group of skills; track group.title) {
+        <article class="skill">
+          <h3>{{ group.title }}</h3>
+          <ul class="tags">
+            @for (item of group.items; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="section wrap" id="contacto" aria-labelledby="contact-title">
+    <div class="contact">
+      <div>
+        <p class="eyebrow"><span class="dot"></span> Contacto</p>
+        <h2 id="contact-title">Hablemos<span class="accent">.</span></h2>
+        <p>Disponible para oportunidades en País Vasco, Madrid y Asturias.</p>
+      </div>
+      <a class="button primary" href="mailto:kevcal2m@icloud.com">Enviar correo <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <span>Kevin Calderón Maceda</span>
+  <a href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
+</footer>
